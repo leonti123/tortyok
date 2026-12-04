@@ -1,4 +1,4 @@
-const MASTER_URL = '';
+const MASTER_URL = 'https://script.google.com/macros/s/AKfycbxolLAUhS5nfifrUzJNwjkqVo2pkv1sMbHe7AjxA_tVotAyZN9uVIW9KSZ5pg5V-qlN/exec';
 const sides = {sweet:'Сладкое', savory:'Закуски'};
 const galleryGroups = {cakes:'Торты', bento:'Бенто', sets:'Наборы и пирожные', snack:'Закуски', zoo:'Зоопарк'};
 const fillGroups = {classic:'Классика', choco:'Шоколадные', berry:'Ягодные', unusual:'Необычные'};
