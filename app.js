@@ -63,8 +63,13 @@ let cur = null;
 function openItem(id) {
   cur = D.cat.find(x => x.id === id); if (!cur) return;
   $("#dlg-n").textContent = cur.n; $("#dlg-w").textContent = cur.w; $("#dlg-p").textContent = priceOf(cur); $("#dlg-d").textContent = cur.d;
-  const show = i => { $("#dlg-img").src = big(cur.i[i]); $("#dlg-img").alt = cur.n; $$("#dlg-thumbs button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i))); };
-  $("#dlg-thumbs").innerHTML = cur.i.length > 1 ? cur.i.map((s, k) => `<button type="button" aria-label="${h(text("photo"))} ${k + 1}"><img src="${h(photoSrc(s))}" alt=""></button>`).join("") : "";
+  const show = i => {
+    const caption = cur.captions?.[cur.i[i]] || "";
+    $("#dlg-caption").textContent = caption;
+    $("#dlg-caption").hidden = !caption;
+    $("#dlg-img").src = big(cur.i[i]);
+    $("#dlg-img").alt = caption || cur.n; $$("#dlg-thumbs button").forEach((b, k) => b.setAttribute("aria-pressed", String(k === i))); };
+  $("#dlg-thumbs").innerHTML = cur.i.length > 1 ? cur.i.map((s, k) => `<button type="button" aria-label="${h(cur.captions?.[s] || (text("photo") + " " + (k + 1)))}"><img src="${h(photoSrc(s))}" alt=""></button>`).join("") : "";
   $$("#dlg-thumbs button").forEach((b, k) => b.addEventListener("click", () => show(k)));
   show(0);
   $("#dlg-add").textContent = text(cart.has(cur.id) ? "remove" : "add");

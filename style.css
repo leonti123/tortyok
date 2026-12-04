@@ -383,3 +383,5 @@ h1{font-size:clamp(32px,4.3vw,56px);font-weight:800;margin-bottom:22px}
 #gmore[hidden]{display:none}
 
 #dlg-d{white-space:pre-line}
+
+#dlg-caption{margin:8px 12px 0;color:var(--ink);font-weight:700}
