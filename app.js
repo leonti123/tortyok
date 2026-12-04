@@ -129,7 +129,7 @@ form.addEventListener("submit", async e => {
   const comment = clean(f.comment.value);
   const order = [...cart.values()].join("; ");
   const details = ["Макет tortyok", "что: " + (order || f.what.value), f.when.value.trim() && "когда: " + clean(f.when.value), f.filling.value.trim() && "начинка: " + clean(f.filling.value), f.text.value.trim() && "надпись: " + clean(f.text.value), "связь: " + f.contact.value, comment].filter(Boolean).join(", ");
-  const payload = {site: location.hostname, name: f.name.value.trim(), phone: f.phone.value.replace(/\D/g, "").replace(/^(\d{10})$/, "7$1"), details, comment, website: f.website.value};
+  const payload = {site: location.hostname, name: f.name.value.trim(), phone: f.phone.value.replace(/\D/g, "").replace(/^(\d{10})$/, "7$1").replace(/^8(\d{10})$/, "7$1"), details, comment, website: f.website.value};
   sendBtn.disabled = true; sendBtn.textContent = "Отправляю…"; sent.hidden = failed.hidden = true;
   try {
     const r = await fetch(LEAD_URL, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(payload), signal: AbortSignal.timeout(20000)});
