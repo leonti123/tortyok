@@ -147,6 +147,9 @@ h1{font-size:clamp(32px,4.3vw,56px);font-weight:800;margin-bottom:22px}
 .fill:hover{transform:translateY(-3px)}
 .fill::before{content:"";position:absolute;left:16px;top:20px;width:16px;height:16px;border-radius:50%;background:var(--dot,#e9c99a);box-shadow:inset -3px -3px 0 rgba(0,0,0,.12)}
 .fill[data-t=choco]{--dot:#6b3b26}.fill[data-t=berry]{--dot:var(--berry)}.fill[data-t=unusual]{--dot:#8e6bd6}
+.fill:has(.fill__photo){padding:12px 16px 16px}
+.fill:has(.fill__photo)::before{display:none}
+.fill__photo{display:block;width:100%;height:auto;aspect-ratio:600/440;object-fit:cover;border-radius:10px;margin-bottom:12px}
 .fill__h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .fill__h b{color:var(--ink);font-size:16px;line-height:1.3}
 .fill__h span{font-weight:800;color:var(--berry);white-space:nowrap;font-size:15px}

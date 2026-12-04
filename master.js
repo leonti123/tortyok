@@ -1,6 +1,6 @@
 const MASTER_URL = '';
 const sides = {sweet:'Сладкое', savory:'Закуски'};
-const galleryGroups = {cakes:'Торты', bento:'Бенто', sets:'Наборы и пирожные', snack:'Закуски'};
+const galleryGroups = {cakes:'Торты', bento:'Бенто', sets:'Наборы и пирожные', snack:'Закуски', zoo:'Зоопарк'};
 const fillGroups = {classic:'Классика', choco:'Шоколадные', berry:'Ягодные', unusual:'Необычные'};
 const sections = {
   cat:'Товары каталога', fills:'Начинки и цены за кг', gallery:'Мои работы', reviews:'Отзывы',
@@ -14,7 +14,7 @@ const fields = {
   cat:[['s','Сторона',sides], ['c','Раздел',categoryOptions], ['n','Название'], ['p','Цена','number'],
     ['u','Единица',{'₽/кг':'₽/кг','₽/шт':'₽/шт','₽':'₽'}], ['f','Цена от','checkbox'],
     ['w','Вес или подпись'], ['d','Описание','long'], ['i','Фотографии','images']],
-  fills:[['n','Название'], ['p','Цена за кг, ₽','number'], ['d','Состав','long'], ['t','Группа',fillGroups]],
+  fills:[['n','Название'], ['p','Цена за кг, ₽','number'], ['d','Состав','long'], ['t','Группа',fillGroups], ['i','Фото разреза','image']],
   gallery:[['c','Раздел',galleryGroups], ['i','Фото работы','image']],
   shots:[['c','Подпись'], ['i','Скриншот','image']],
   certs:[['c','Название'], ['i','Сертификат','image']],
@@ -147,7 +147,7 @@ function menu(message = '') {
 }
 async function record(next, stage = {}) {
   const used = new Set([...Object.values(next.photos), ...next.cat.flatMap(row => row.i),
-    ...next.gallery.map(row => row.i), ...next.shots.map(row => row.i), ...next.certs.map(row => row.i)]);
+    ...next.fills.map(row => row.i), ...next.gallery.map(row => row.i), ...next.shots.map(row => row.i), ...next.certs.map(row => row.i)]);
   const pending = Object.fromEntries(Object.entries({...files,...stage}).filter(([path]) => used.has(path)));
   await dbWrite({state:next, files:pending});
   state = next;

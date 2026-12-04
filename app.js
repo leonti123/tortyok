@@ -89,7 +89,7 @@ function renderFills() {
   const all = D.fills.filter(f => ft === "all" || f.t === ft), n = fn || lim(99, 6);
   $("#fmore").hidden = all.length <= n;
   $("#flist").innerHTML = all.slice(0, n).map(f =>
-    `<li><button type="button" class="fill${sel === f.n ? " sel" : ""}" data-t="${f.t}" data-n="${h(f.n)}"><span class="fill__h"><b>${h(f.n)}</b><span>${rub(f.p)} ₽/кг</span></span><p>${h(f.d)}</p></button></li>`).join("");
+    `<li><button type="button" class="fill${sel === f.n ? " sel" : ""}" data-t="${f.t}" data-n="${h(f.n)}">${f.i ? `<img class="fill__photo" src="${h(photoSrc(f.i))}" alt="Торт в разрезе" width="600" height="440" loading="lazy">` : ""}<span class="fill__h"><b>${h(f.n)}</b><span>${rub(f.p)} ₽/кг</span></span><p>${h(f.d)}</p></button></li>`).join("");
 }
 $("#ftabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; ft = b.dataset.t; fn = 0; $$("#ftabs button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderFills(); });
 $("#fmore").addEventListener("click", () => { fn = Infinity; renderFills(); });
