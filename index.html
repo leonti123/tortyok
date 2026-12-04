@@ -11,7 +11,7 @@
 <link rel="preload" href="fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/nunito-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=2">
-<script src="data.js?v=2"></script>
+<link rel="stylesheet" href="master.css?v=1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -263,7 +263,7 @@
   <div class="wrap ft__in">
     <a class="logo logo--ft" href="#top"><span class="logo__w">Торты</span><span class="logo__ok">ОК!</span></a>
     <p>Оксана Казанская, домашний кондитер. Ижевск, Индустриальный район.</p>
-    <p><a href="tel:+79128572440">8 912 857-24-40</a> <a href="https://vk.ru/club229201924" target="_blank" rel="noopener">ВКонтакте</a> <a href="https://wa.me/79128572440" target="_blank" rel="noopener">WhatsApp</a></p>
+    <p><a href="tel:+79128572440">8 912 857-24-40</a> <a href="https://vk.ru/club229201924" target="_blank" rel="noopener">ВКонтакте</a> <a href="https://wa.me/79128572440" target="_blank" rel="noopener">WhatsApp</a> <a class="master-open" id="master-open" href="?master">Вход для мастера</a></p>
   </div>
 </footer>
 
@@ -285,6 +285,9 @@
 
 <dialog class="lb" id="lb"><button class="dlg__x" type="button" aria-label="Закрыть" data-close>×</button><img id="lb-img" alt=""></dialog>
 
-<script src="app.js?v=3"></script>
+<script>document.write('<script src="data.js?t=' + Math.floor(Date.now()/60000) + '"><\/script>')</script>
+<script src="content.js?v=1"></script>
+<script src="app.js?v=4"></script>
+<script type="module" src="master.js?v=1"></script>
 </body>
 </html>
