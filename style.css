@@ -137,6 +137,15 @@ h1{font-size:clamp(32px,4.3vw,56px);font-weight:800;margin-bottom:22px}
 .card.in .card__add{color:var(--ink2)}
 
 /* fillings */
+.decor{background:#fff}
+.decor__layout{display:grid;grid-template-columns:1fr 2fr;gap:32px}
+.decor__list{margin:0}
+.decor__list div{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:12px 0;border-bottom:1px solid #e6deef}
+.decor__list dt{font-weight:700;color:var(--ink)}
+.decor__list dd{margin:0;text-align:right}
+.decor__note{margin:20px 0 0;padding:16px 20px;background:var(--butter);border-radius:16px}
+.decor__note strong{color:var(--ink)}
+@media(max-width:700px){.decor__layout{grid-template-columns:1fr;gap:8px}}
 .fills{background:var(--butter)}
 .fills__top{margin-bottom:22px}
 .ftabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
