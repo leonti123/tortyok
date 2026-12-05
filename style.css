@@ -273,7 +273,7 @@ h1{font-size:clamp(32px,4.3vw,56px);font-weight:800;margin-bottom:22px}
 .form__ok{margin:0;background:var(--mint);color:var(--leaf-d);font-weight:800;padding:12px 16px;border-radius:14px}
 .form__err{margin:0;background:#ffe3e9;color:var(--berry-d);padding:12px 16px;border-radius:14px}
 .form__err a{font-weight:800}
-.form__note{margin:0;font-size:13px;color:var(--muted)}
+.form__note{margin:0;font-size:13px;color:var(--muted)}.form__note a{color:inherit}
 
 /* footer */
 .ft{background:#24103f;color:#cfc3e6;padding:36px 0 90px;font-size:15px}
