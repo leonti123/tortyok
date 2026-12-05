@@ -131,7 +131,7 @@ document.addEventListener("click", e => {
 });
 
 /* ---------- lead form ---------- */
-const LEAD_URL = "https://script.google.com/macros/s/AKfycby3_mdaCfx-Kv0MWD1RiwXnmTO47GtAS9zrH0WZsPcyeEGYHIRrXQjAU_EtMCfIypOW/exec";
+const LEAD_URL = "https://script.google.com/macros/s/AKfycbyYL-5Efs2IVaV21DR0vo_miRFu9eYyJ6sxBTcgbwQzOV9YMlehHD3QPIePGv_AfGb3Lw/exec";
 const form = $("#form"), sent = $("#sent"), failed = $("#failed"), sendBtn = form.querySelector('[type="submit"]');
 form.addEventListener("input", e => { if (e.target.setCustomValidity) e.target.setCustomValidity(""); sent.hidden = failed.hidden = true; });
 form.addEventListener("submit", async e => {
@@ -143,7 +143,7 @@ form.addEventListener("submit", async e => {
   const clean = s => s.trim().replace(/\s*\n\s*/g, "; ");
   const comment = clean(f.comment.value);
   const order = [...cart.values()].join("; ");
-  const details = ["Макет tortyok", "что: " + (order || f.what.selectedOptions[0].textContent), f.when.value.trim() && "когда: " + clean(f.when.value), f.filling.value.trim() && "начинка: " + clean(f.filling.value), f.text.value.trim() && "надпись: " + clean(f.text.value), "связь: " + form.querySelector('[name="contact"]:checked').labels[0].textContent.trim(), comment].filter(Boolean).join(", ");
+  const details = ["Сайт Торты ОК", "что: " + (order || f.what.selectedOptions[0].textContent), f.when.value.trim() && "когда: " + clean(f.when.value), f.filling.value.trim() && "начинка: " + clean(f.filling.value), f.text.value.trim() && "надпись: " + clean(f.text.value), "связь: " + form.querySelector('[name="contact"]:checked').labels[0].textContent.trim(), comment].filter(Boolean).join(", ");
   const payload = {site: location.hostname, name: f.name.value.trim(), phone: f.phone.value.replace(/\D/g, "").replace(/^(\d{10})$/, "7$1").replace(/^8(\d{10})$/, "7$1"), details, comment, website: f.website.value};
   sendBtn.disabled = true; sendBtn.textContent = text("sending"); sent.hidden = failed.hidden = true;
   try {
