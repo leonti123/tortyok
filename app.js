@@ -150,6 +150,7 @@ form.addEventListener("submit", async e => {
     const r = await fetch(LEAD_URL, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify(payload), signal: AbortSignal.timeout(20000)});
     if (!r.ok || (await r.json()).ok !== true) throw new Error("lead");
     form.reset(); cart.clear(); renderBasket(); renderCat(); renderFills(); sent.hidden = false;
+    if (!payload.website) window.ym?.(114897548, "reachGoal", "lead");
   } catch { failed.hidden = false; }
   finally { sendBtn.textContent = text("submit"); sendBtn.disabled = false; }
 });
@@ -172,3 +173,8 @@ function renderSite(data = D, uploaded) {
   renderTabs(); renderCat(); renderFills(); renderGal(); renderRest(); renderBasket();
 }
 renderSite();
+
+document.addEventListener("click", event => {
+  const link = event.target.closest("a[href]");
+  if (link && (link.protocol === "tel:" || ["max.ru", "vk.me", "wa.me", "t.me"].includes(link.hostname))) window.ym?.(114897548, "reachGoal", "contact");
+});
