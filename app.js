@@ -4,7 +4,7 @@ const h = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt
 const rub = n => n.toLocaleString("ru-RU").replace(/ /g, " ");
 const {text, photoSrc} = siteContent;
 const big = src => photoSrc(src.startsWith("img/u/") ? src : src.replace(/\.jpg$/, "-b.jpg"));
-const priceOf = x => x.u === "по составу" ? "Цена по составу" : (x.f ? text("from") + " " : "") + rub(x.p) + " " + x.u;
+const priceOf = x => x.u === "по запросу" ? "Цена по запросу" : x.u === "по составу" ? "Цена по составу" : (x.f ? text("from") + " " : "") + rub(x.p) + " " + x.u;
 
 const CATS = {
   sweet: [["cakes", "Торты"], ["bento", "Бенто"], ["mousse", "Муссовые и пирожные"], ["gifts", "Капкейки и наборы"], ["candy", "Конфеты и печенье"]],
